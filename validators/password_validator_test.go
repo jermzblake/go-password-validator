@@ -60,6 +60,29 @@ func TestPasswordValidator_Validate(t *testing.T) {
 			},
 		},
 		{
+			name:     "empty password",
+			password: "",
+			expected: ValidationResult{
+				Strong: false,
+				FailedReasons: []string{
+					"password length must be between 6 and 20 characters",
+					"password must contain lowercase, uppercase, digit, and special characters",
+				},
+			},
+		},
+		{
+			name:     "all whitespace password",
+			password: "      ",
+			expected: ValidationResult{
+				Strong: false,
+				FailedReasons: []string{
+					"password must contain lowercase, uppercase, digit, and special characters",
+					"password must not contain three repeating characters in a row",
+					"password must not be a palindrome",
+				},
+			},
+		},
+		{
 			name:     "valid password",
 			password: "aB$1cD",
 			expected: ValidationResult{
